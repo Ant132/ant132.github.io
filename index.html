@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pulse Architect</title>
+
+  <style>
+    :root {
+      --background: #0d1117;
+      --background-alt: #161b22;
+      --primary: #58a6ff;
+      --primary-bright: #79c0ff;
+      --text: #e6edf3;
+      --text-dim: #8b949e;
+      --border: #30363d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+      background: var(--background);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 24px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 300px;
+      background: radial-gradient(ellipse at 50% 0%, rgba(88, 166, 255, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .container {
+      max-width: 520px;
+      width: 100%;
+      background: var(--background-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px;
+      text-align: center;
+    }
+
+    .title {
+      font-size: 28px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      letter-spacing: 0.2px;
+      background: linear-gradient(135deg, var(--text) 0%, var(--primary-bright) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      font-size: 15px;
+      color: var(--text-dim);
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 24px 0;
+    }
+
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .link {
+      display: block;
+      padding: 12px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--primary);
+      font-weight: 500;
+      transition: color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .link:hover {
+      border-color: var(--primary);
+      color: var(--primary-bright);
+      box-shadow: 0 0 20px rgba(88, 166, 255, 0.2);
+    }
+
+    .footer {
+      margin-top: 24px;
+      font-size: 12px;
+      color: var(--text-dim);
+      opacity: 0.85;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 16px;
+      }
+
+      .container {
+        padding: 24px 20px;
+      }
+
+      .title {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<div class="container">
+  <div class="title">Pulse Architect</div>
+  <div class="subtitle">
+    A minimal timing-based arcade game built around rhythm, stability, and control.
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="links">
+    <a class="link" href="https://apps.apple.com/app/pulse-architect/id6759973924">
+      View on the App Store
+    </a>
+    <a class="link" href="/privacy/pulse-architect/privacy.html">
+      Privacy Policy
+    </a>
+    <a class="link" href="/privacy/pulse-architect/terms.html">
+      Terms of Service
+    </a>
+    <a class="link" href="/privacy/pulse-architect/support.html">
+      Support
+    </a>
+  </div>
+
+  <div class="footer">
+    © 2026 Pulse Architect
+  </div>
+</div>
+</body>
+</html>
