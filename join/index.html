@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Join our home on Roof for Two</title>
+<style>
+  :root { --paper:#fdfbff; --ink:#1d1b20; --muted:#625b71; --action:#6750a4; --action-ink:#fff; --soft:#f3edf7; --line:#e1d1ff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --paper:#141218; --ink:#e6e0e9; --muted:#cac4d0; --action:#d0bcff; --action-ink:#381e72; --soft:#211f26; --line:#49454f; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px;
+    background:var(--paper); color:var(--ink); font:16px/1.5 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; }
+  main { width:100%; max-width:420px; }
+  h1 { font-size:26px; line-height:1.2; margin:0 0 8px; }
+  p { margin:0 0 16px; color:var(--muted); }
+  .card { background:var(--soft); border-radius:20px; padding:20px; margin:20px 0; }
+  .label { font-size:14px; font-weight:700; color:var(--ink); margin:0 0 8px; }
+  .code { font:800 34px/1.1 ui-monospace, Menlo, monospace; letter-spacing:4px; color:var(--action); margin:0 0 16px; user-select:all; }
+  .btn { display:block; width:100%; min-height:48px; border-radius:14px; border:0; font:700 16px/1 inherit; font-family:inherit;
+    text-align:center; text-decoration:none; padding:16px; cursor:pointer; }
+  .primary { background:var(--action); color:var(--action-ink); }
+  .quiet { background:transparent; color:var(--action); border:1.5px solid var(--action); margin-top:10px; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Join our home on Roof for Two</h1>
+  <p>Roof for Two is the chores app for the two of us.</p>
+
+  <div class="card" id="has-code" hidden>
+    <p class="label">Your code</p>
+    <p class="code" id="code"></p>
+    <button class="btn primary" id="copy" type="button">Copy code</button>
+    <a class="btn quiet" id="open" href="#">Open the app</a>
+  </div>
+
+  <div class="card" id="no-code" hidden>
+    <p>This link is missing its code. Ask the person who invited you to send it again.</p>
+  </div>
+
+  <div class="card">
+    <p class="label">No app yet?</p>
+    <a class="btn primary" id="download" href="#" hidden>Get the app on TestFlight</a>
+    <p id="ask" style="margin:0">Ask the person who invited you to add you as a tester.</p>
+    <p style="margin:12px 0 0">Once it is installed, open it, sign in, and the code is waiting. Or paste it under "Have a code?".</p>
+  </div>
+</main>
+<script>
+  // TESTFLIGHT_URL: the public TestFlight invite link, once there is one. The app uses internal testing only,
+  // so it is null for now and the page tells people to ask the inviter instead of showing a download button.
+  var TESTFLIGHT_URL = null;
+
+  (function () {
+    var CODE = /^[A-HJ-NP-Z2-9]{6}$/;
+    var raw = (location.hash || '').replace(/^#/, '');
+    if (!raw) { var m = /[?&]code=([^&]*)/.exec(location.search); raw = m ? m[1] : ''; }
+    var code = raw.toUpperCase();
+    var ok = CODE.test(code);
+
+    document.getElementById(ok ? 'has-code' : 'no-code').hidden = false;
+    if (ok) {
+      document.getElementById('code').textContent = code;
+      document.getElementById('open').href = 'roofortwo://join?code=' + code;
+      var btn = document.getElementById('copy');
+      btn.addEventListener('click', function () {
+        var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy code'; }, 1500); };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(done, function () {});
+      });
+    }
+
+    if (TESTFLIGHT_URL) {
+      var a = document.getElementById('download');
+      a.href = TESTFLIGHT_URL; a.hidden = false;
+      document.getElementById('ask').hidden = true;
+    }
+  })();
+</script>
+</body>
+</html>
